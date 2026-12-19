@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эфир-7</title>
+<style>
+  :root { --bg:#070908; --fg:#b8d4b0; --dim:#6f8a6a; --line:#2a3a28; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; line-height:1.6; min-height:100vh; }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.18) 1px, transparent 1px, transparent 3px); }
+  main { max-width:640px; margin:0 auto; padding:48px 16px 80px; }
+  h1 { font-size:20px; letter-spacing:.12em; margin:0 0 4px; font-weight:600; }
+  h2 { font-size:18px; letter-spacing:.08em; margin:0 0 4px; font-weight:600; }
+  .sub { color:var(--dim); margin:0 0 40px; font-size:14px; }
+  label { display:block; color:var(--dim); font-size:14px; margin-bottom:8px; }
+  .row { display:flex; gap:12px; align-items:flex-end; }
+  input { flex:1; min-width:0; background:transparent; border:0; border-bottom:1px solid var(--line); color:var(--fg);
+    font:inherit; font-size:16px; padding:6px 2px; outline:none; }
+  input:focus { border-bottom-color:var(--fg); }
+  button { background:transparent; color:var(--fg); border:1px solid var(--line); font:inherit; font-size:14px;
+    padding:8px 14px; cursor:pointer; }
+  button:hover { border-color:var(--fg); }
+  #msg { min-height:1.6em; margin-top:16px; color:var(--dim); font-size:14px; }
+  .meta { color:var(--dim); font-size:13px; margin:0 0 24px; }
+  .foot { margin-top:40px; }
+  .entry { margin:0 0 18px; }
+  .cipher { margin:0 0 8px; padding:14px; border:1px solid var(--line); font:inherit; font-size:15px; letter-spacing:.14em;
+    overflow-x:auto; white-space:pre; }
+  #diary { animation: fade 1.4s ease both; }
+  @keyframes fade { from { opacity:0; filter:blur(3px); } to { opacity:1; filter:none; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="gate">
+    <h1>РАДИОКЛУБ «ЭФИР-7»</h1>
+    <p class="sub">Архив записей, 1990-е</p>
+    <form id="f" autocomplete="off">
+      <label for="w">Введите принятый сигнал:</label>
+      <div class="row">
+        <input id="w" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus>
+        <button type="submit">Принять</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </form>
+  </section>
+  <section id="diary" hidden></section>
+</main>
+<script>
+const P = {"salt": "eqifn9tY2dRb41UHiz9SPw==", "iv": "7aBOcZiRMVUksGi+", "ct": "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"};
+const ITER = 200000;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function tryOpen(raw) {
+  let w = raw.trim().toUpperCase();
+  if (w === "ЭХО") w = "ECHO";
+  const enc = new TextEncoder();
+  const km = await crypto.subtle.importKey("raw", enc.encode(w), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(P.salt), iterations: ITER, hash: "SHA-256" },
+    km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const buf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(P.iv) }, key, b64(P.ct));
+  return new TextDecoder().decode(buf);
+}
+const msg = document.getElementById("msg");
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = document.getElementById("w").value;
+  if (!v.trim()) return;
+  if (!window.crypto || !crypto.subtle) { msg.textContent = "Приёмник не работает в этом режиме. Откройте страницу по https."; return; }
+  msg.textContent = "Приём...";
+  try {
+    const html = await tryOpen(v);
+    document.getElementById("gate").hidden = true;
+    const d = document.getElementById("diary");
+    d.innerHTML = html;
+    d.hidden = false;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    msg.textContent = "Нет сигнала.";
+  }
+});
+</script>
+</body>
+</html>
