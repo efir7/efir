@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эфир-7 / 08</title>
+<style>
+  :root { --bg:#070908; --fg:#b8d4b0; --dim:#6f8a6a; --line:#2a3a28; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; line-height:1.6; min-height:100vh; }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.18) 1px, transparent 1px, transparent 3px); }
+  main { max-width:640px; margin:0 auto; padding:48px 16px 80px; }
+  h1 { font-size:20px; letter-spacing:.12em; margin:0 0 4px; font-weight:600; }
+  h2 { font-size:18px; letter-spacing:.08em; margin:0 0 4px; font-weight:600; }
+  .sub { color:var(--dim); margin:0 0 40px; font-size:14px; }
+  label { display:block; color:var(--dim); font-size:14px; margin-bottom:8px; }
+  .row { display:flex; gap:12px; align-items:flex-end; }
+  input { flex:1; min-width:0; background:transparent; border:0; border-bottom:1px solid var(--line); color:var(--fg);
+    font:inherit; font-size:16px; padding:6px 2px; outline:none; }
+  input:focus { border-bottom-color:var(--fg); }
+  button { background:transparent; color:var(--fg); border:1px solid var(--line); font:inherit; font-size:14px;
+    padding:8px 14px; cursor:pointer; }
+  button:hover { border-color:var(--fg); }
+  #msg { min-height:1.6em; margin-top:16px; color:var(--dim); font-size:14px; }
+  .meta { color:var(--dim); font-size:13px; margin:0 0 24px; }
+  .foot { margin-top:40px; }
+  .entry { margin:0 0 18px; }
+  #diary { animation: fade 1.8s ease both; }
+  @keyframes fade { from { opacity:0; filter:blur(4px); } to { opacity:1; filter:none; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="gate">
+    <h1>КАССЕТА 08</h1>
+    <p class="sub">Радиоклуб «Эфир-7»</p>
+    <form id="f" autocomplete="off">
+      <label for="w">Введите слово из эфира:</label>
+      <div class="row">
+        <input id="w" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus>
+        <button type="submit">Принять</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </form>
+  </section>
+  <section id="diary" hidden></section>
+</main>
+<script>
+const P = {"salt": "LMGP+bm5wCGYQg81Ohg2tA==", "iv": "uDrYBMlKv5fq0k+n", "ct": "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"};
+const ITER = 200000;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function tryOpen(raw) {
+  const w = raw.trim().toUpperCase();
+  const enc = new TextEncoder();
+  const km = await crypto.subtle.importKey("raw", enc.encode(w), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(P.salt), iterations: ITER, hash: "SHA-256" },
+    km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const buf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(P.iv) }, key, b64(P.ct));
+  return new TextDecoder().decode(buf);
+}
+const msg = document.getElementById("msg");
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = document.getElementById("w").value;
+  if (!v.trim()) return;
+  if (!window.crypto || !crypto.subtle) { msg.textContent = "Приёмник не работает в этом режиме. Откройте страницу по https."; return; }
+  msg.textContent = "Приём...";
+  try {
+    const html = await tryOpen(v);
+    document.getElementById("gate").hidden = true;
+    const d = document.getElementById("diary");
+    d.innerHTML = html;
+    d.hidden = false;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    msg.textContent = "Нет сигнала.";
+  }
+});
+</script>
+</body>
+</html>
+
