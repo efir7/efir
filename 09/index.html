@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Эфир-7 / 09</title>
+<style>
+  :root { --bg:#070908; --fg:#b8d4b0; --dim:#6f8a6a; --line:#2a3a28; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; line-height:1.6; min-height:100vh; }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.18) 1px, transparent 1px, transparent 3px); }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 80px; }
+  h1 { font-size:20px; letter-spacing:.12em; margin:0 0 4px; font-weight:600; }
+  .sub { color:var(--dim); margin:0 0 28px; font-size:14px; }
+  .cover { display:block; width:100%; height:auto; border:1px solid var(--line); margin:0 0 28px; }
+  p { margin:0 0 16px; }
+  .meta { color:var(--dim); font-size:13px; }
+  .label { color:var(--dim); font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin:32px 0 8px; }
+  pre.blob { margin:0; padding:14px; border:1px solid var(--line); font:inherit; font-size:12px; line-height:1.5;
+    white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-all; user-select:all; -webkit-user-select:all; }
+  pre.noise { color:var(--dim); }
+  .stamp { margin-top:32px; color:var(--dim); font-size:13px; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>КАССЕТА 09</h1>
+  <p class="sub">Радиоклуб «Эфир-7»</p>
+  <img class="cover" src="tape09.png" alt="Обложка кассеты 09" width="960" height="540">
+  <p>Плёнку оцифровали, но запись читается плохо. Ниже всё, что удалось снять с носителя.</p>
+  <p class="meta">Транскрипт не проверен. Копии могут расходиться с оригиналом.</p>
+
+  <div class="label">Запись</div>
+  <pre class="blob" id="signal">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</pre>
+
+  <div class="label">Помехи на линии (не передача)</div>
+  <pre class="blob noise" id="noise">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</pre>
+  <p class="meta" style="margin-top:12px">Приём искажён: алфавит повёрнут на половину.</p>
+
+  <p class="stamp">сигнал &#8853; ключ</p>
+</main>
+</body>
+</html>
